@@ -6,3 +6,9 @@ def strip_empty_rows(src, dst):
         for row in csv.reader(fin):
             if any(cell.strip() for cell in row):
                 writer.writerow([c.strip() for c in row])
+
+def safe_write_text(path, content):
+    from pathlib import Path
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
