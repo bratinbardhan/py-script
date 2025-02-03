@@ -12,3 +12,7 @@ def safe_write_text(path, content):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")
+
+def dedupe_preserve_order(items):
+    seen = set()
+    return [x for x in items if not (x in seen or seen.add(x))]
