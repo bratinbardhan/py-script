@@ -16,3 +16,6 @@ def safe_write_text(path, content):
 def dedupe_preserve_order(items):
     seen = set()
     return [x for x in items if not (x in seen or seen.add(x))]
+
+def chunk_list(items, size):
+    return [items[i:i + size] for i in range(0, len(items), size)]
